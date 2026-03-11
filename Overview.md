@@ -503,8 +503,6 @@ For detailed information on specific subsystems:
 - **Backend API structure** → [Backend API](#8)
 - **Administrative operations** → [Administration](#9)
 
-# System Architecture
-
 ---
 
 Source: https://deepwiki.com/teacherguy2020/now-playing/1-overview
