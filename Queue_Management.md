@@ -1,7 +1,5 @@
 # Queue Management
 
-# Queue Management
-
 Relevant source files
 
 * [queue-wizard.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/queue-wizard.html)

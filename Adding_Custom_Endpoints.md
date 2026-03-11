@@ -1,7 +1,5 @@
 # Adding Custom Endpoints
 
-# Adding Custom Endpoints
-
 Relevant source files
 
 * [moode-nowplaying-api.mjs](https://github.com/teacherguy2020/now-playing/blob/8de63591/moode-nowplaying-api.mjs)

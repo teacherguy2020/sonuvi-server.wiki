@@ -1,7 +1,5 @@
 # Queue Wizard Interface
 
-# Queue Wizard Interface
-
 Relevant source files
 
 * [queue-wizard.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/queue-wizard.html)

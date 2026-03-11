@@ -1,7 +1,5 @@
 # Voice & External Integrations
 
-# Voice & External Integrations
-
 Relevant source files
 
 * [README.md](https://github.com/teacherguy2020/now-playing/blob/8de63591/README.md)

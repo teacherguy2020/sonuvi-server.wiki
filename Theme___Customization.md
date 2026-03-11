@@ -1,7 +1,5 @@
 # Theme & Customization
 
-# Theme & Customization
-
 Relevant source files
 
 * [app.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/app.html)

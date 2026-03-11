@@ -1,7 +1,5 @@
 # Development
 
-# Development
-
 Relevant source files
 
 * [diagnostics.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/diagnostics.html)

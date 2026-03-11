@@ -1,7 +1,5 @@
 # Static Album Art
 
-# Static Album Art
-
 Relevant source files
 
 * [scripts/library-health.js](https://github.com/teacherguy2020/now-playing/blob/8de63591/scripts/library-health.js)

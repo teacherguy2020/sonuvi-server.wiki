@@ -1,7 +1,5 @@
 # Now Playing Display
 
-# Now Playing Display
-
 Relevant source files
 
 * [index.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/index.html)

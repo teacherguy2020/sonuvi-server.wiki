@@ -1,7 +1,5 @@
 # Runtime Verification
 
-# Runtime Verification
-
 Relevant source files
 
 * [config.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html)
