@@ -1,8 +1,18 @@
+# Configuration Management
+
+# Configuration Management
+
+Relevant source files
+
+* [config.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html)
+* [library-health.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/library-health.html)
+* [podcasts.html](https://github.com/teacherguy2020/now-playing/blob/8de63591/podcasts.html)
+
 ## Purpose and Scope
 
 Configuration Management covers the structure and persistence of the `now-playing.config.json` file, the runtime configuration API endpoints, feature flag system, and environment variable overrides. This page documents the backend configuration architecture and data structures.
 
-For information about the configuration **user interface**, see [Configuration Basics](#1.3). For SSH-based service control operations, see [Service Control](#9.2). For runtime verification checks, see [Runtime Verification](#9.4).
+For information about the configuration **user interface**, see [Configuration Basics](/teacherguy2020/now-playing/1.3-configuration-basics). For SSH-based service control operations, see [Service Control](/teacherguy2020/now-playing/9.2-service-control). For runtime verification checks, see [Runtime Verification](/teacherguy2020/now-playing/9.4-runtime-verification).
 
 ---
 
@@ -13,7 +23,7 @@ The system uses a single JSON configuration file located at `data/now-playing.co
 ### File Location and Persistence
 
 | Property | Value |
-|----------|-------|
+| --- | --- |
 | **File Path** | `data/now-playing.config.json` |
 | **Format** | JSON |
 | **Persistence** | Written atomically on configuration save |
@@ -22,7 +32,7 @@ The system uses a single JSON configuration file located at `data/now-playing.co
 
 The configuration is loaded at server startup and cached in memory. Changes via the API are immediately persisted to disk and take effect without requiring a server restart for most settings.
 
-**Sources:** [config.html:958-1102]()
+**Sources:** [config.html958-1102](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L958-L1102)
 
 ---
 
@@ -32,59 +42,7 @@ The configuration file has two conceptual layers: a **compact layer** (subset of
 
 ### Top-Level Schema
 
-```mermaid
-graph TB
-    ConfigRoot["now-playing.config.json"]
-    
-    ConfigRoot --> Ports["ports<br/>{api, ui}"]
-    ConfigRoot --> Nodes["nodes[]<br/>API host IPs"]
-    ConfigRoot --> MPD["mpd<br/>{host, port}"]
-    ConfigRoot --> Moode["moode<br/>{sshHost, sshUser, baseUrl}"]
-    ConfigRoot --> Paths["paths<br/>{musicLibraryRoot, moodeUsbMount, ...}"]
-    ConfigRoot --> Features["features<br/>{podcasts, radio, ratings, ...}"]
-    ConfigRoot --> Alexa["alexa<br/>{enabled, publicDomain, aliases}"]
-    ConfigRoot --> Notifications["notifications<br/>{pushover, trackNotify}"]
-    ConfigRoot --> TrackKey["trackKey<br/>API authentication"]
-    ConfigRoot --> LastFM["lastfmApiKey<br/>Vibe builder"]
-    
-    Ports --> ApiPort["api: 3101"]
-    Ports --> UiPort["ui: 8101"]
-    
-    Nodes --> Node0["nodes[0].ip"]
-    
-    MPD --> MpdHost["host: '10.0.0.254'"]
-    MPD --> MpdPort["port: 6600"]
-    
-    Moode --> SshHost["sshHost"]
-    Moode --> SshUser["sshUser: 'moode'"]
-    Moode --> BaseUrl["baseUrl"]
-    
-    Paths --> MusicRoot["musicLibraryRoot"]
-    Paths --> MoodeMount["moodeUsbMount"]
-    Paths --> PiMount["piMountBase"]
-    Paths --> PodcastRoot["podcastRoot"]
-    
-    Features --> FeaturePodcasts["podcasts: bool"]
-    Features --> FeatureRadio["radio: bool"]
-    Features --> FeatureRatings["ratings: bool"]
-    Features --> FeatureAlexaSkill["alexaSkill: bool"]
-    Features --> FeatureLastfm["lastfm: bool"]
-    Features --> FeatureMpdscribble["mpdscribbleControl: bool"]
-    Features --> FeatureDisplay["moodeDisplayTakeover: bool"]
-    Features --> FeaturePersonnel["albumPersonnel: bool"]
-    
-    Alexa --> AlexaEnabled["enabled: bool"]
-    Alexa --> AlexaDomain["publicDomain"]
-    Alexa --> AlexaArtistAliases["artistAliases{}"]
-    Alexa --> AlexaAlbumAliases["albumAliases{}"]
-    Alexa --> AlexaPlaylistAliases["playlistAliases{}"]
-    Alexa --> AlexaUnresolved["unresolvedArtists[]"]
-    
-    Notifications --> Pushover["pushover<br/>{token, userKey}"]
-    Notifications --> TrackNotify["trackNotify<br/>{enabled, pollMs, dedupeMs}"]
-```
-
-**Sources:** [config.html:958-1094]()
+**Sources:** [config.html958-1094](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L958-L1094)
 
 ---
 
@@ -92,17 +50,8 @@ graph TB
 
 ### Ports Configuration
 
-```json
-{
-  "ports": {
-    "api": 3101,
-    "ui": 8101
-  }
-}
-```
-
 | Field | Type | Default | Description |
-|-------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `api` | number | `3101` | Port for Express API server |
 | `ui` | number | `8101` | Port for static file HTTP server |
 
@@ -110,59 +59,32 @@ graph TB
 
 The `nodes` array defines API server host IPs. Only the first node is currently used:
 
-```json
-{
-  "nodes": [
-    { "ip": "10.0.0.233" }
-  ]
-}
-```
-
 Auto-detection prefills the current page hostname if the configured IP is the default `10.0.0.233`.
 
-**Sources:** [config.html:1035-1044]()
+**Sources:** [config.html1035-1044](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1035-L1044)
 
 ### MPD Connection
 
-```json
-{
-  "mpd": {
-    "host": "10.0.0.254",
-    "port": 6600
-  }
-}
-```
-
 | Field | Type | Default | Description |
-|-------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `host` | string | *required* | IP or hostname of moOde MPD server |
 | `port` | number | `6600` | MPD protocol port |
 
 The MPD host is also used as the default SSH host if `moode.sshHost` is not specified.
 
-**Sources:** [config.html:1046-1057]()
+**Sources:** [config.html1046-1057](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1046-L1057)
 
 ### moOde SSH Configuration
 
-```json
-{
-  "moode": {
-    "sshHost": "10.0.0.254",
-    "sshUser": "moode",
-    "baseUrl": "http://10.0.0.254"
-  }
-}
-```
-
 | Field | Type | Default | Description |
-|-------|------|---------|-------------|
+| --- | --- | --- | --- |
 | `sshHost` | string | `mpd.host` | Override SSH host (defaults to MPD host) |
 | `sshUser` | string | `"moode"` | SSH username for passwordless key auth |
 | `baseUrl` | string | *derived* | Override moOde web UI base URL (derived from SSH/MPD host if empty) |
 
 SSH access requires passwordless key-based authentication for service control and system verification operations.
 
-**Sources:** [config.html:1049-1060]()
+**Sources:** [config.html1049-1060](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1049-L1060)
 
 ---
 
@@ -170,40 +92,10 @@ SSH access requires passwordless key-based authentication for service control an
 
 Path configuration maps file system locations between the moOde host and the API host (which may be different machines):
 
-```json
-{
-  "paths": {
-    "musicLibraryRoot": "/var/lib/mpd/music",
-    "moodeUsbMount": "/media/SamsungMoode",
-    "piMountBase": "/mnt/SamsungMoode",
-    "podcastRoot": "/var/lib/mpd/music/Podcasts"
-  }
-}
-```
-
 ### Path Mapping Diagram
 
-```mermaid
-graph LR
-    subgraph "moOde Host"
-        MpdRoot["MPD Music Root<br/>/var/lib/mpd/music"]
-        MoodeMount["USB Mount<br/>/media/SamsungMoode"]
-    end
-    
-    subgraph "API Host"
-        PiMount["Mount Base<br/>/mnt/SamsungMoode"]
-        PodcastPath["Podcast Root<br/>/var/lib/mpd/music/Podcasts"]
-    end
-    
-    MoodeMount -.->|SSHFS or NFS| PiMount
-    MpdRoot -.->|contains| MoodeMount
-    MpdRoot -.->|contains| PodcastPath
-    
-    PiMount -->|"podcast downloads<br/>art cache access"| APIServer["API Server<br/>File Operations"]
-```
-
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `musicLibraryRoot` | string | MPD's music directory on moOde (used for `cover.jpg` art operations) |
 | `moodeUsbMount` | string | Path on moOde where media is mounted |
 | `piMountBase` | string | Path on API host where the same media is mounted (for podcast downloads, art extraction) |
@@ -211,7 +103,7 @@ graph LR
 
 The UI auto-fills `piMountBase` based on `moodeUsbMount` for convenience.
 
-**Sources:** [config.html:1064-1067](), [config.html:234-243]()
+**Sources:** [config.html1064-1067](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1064-L1067) [config.html234-243](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L234-L243)
 
 ---
 
@@ -221,21 +113,8 @@ Feature flags enable/disable entire subsystems. When a feature is disabled, its 
 
 ### Feature Flag Schema
 
-```json
-{
-  "features": {
-    "podcasts": true,
-    "radio": true,
-    "ratings": true,
-    "mpdscribbleControl": false,
-    "moodeDisplayTakeover": true,
-    "albumPersonnel": true
-  }
-}
-```
-
 | Flag | Type | Default | Enables |
-|------|------|---------|---------|
+| --- | --- | --- | --- |
 | `podcasts` | boolean | `false` | Podcast subscription, downloads, retention policy, M3U generation |
 | `radio` | boolean | `false` | Per-track radio artwork resolution, metadata holdback |
 | `ratings` | boolean | `false` | 5-star rating UI, MPD sticker database access |
@@ -245,39 +124,7 @@ Feature flags enable/disable entire subsystems. When a feature is disabled, its 
 
 ### Feature Flag Dependency Graph
 
-```mermaid
-graph TB
-    PodcastsFlag["features.podcasts"]
-    RadioFlag["features.radio"]
-    RatingsFlag["features.ratings"]
-    MpdscribbleFlag["features.mpdscribbleControl"]
-    DisplayFlag["features.moodeDisplayTakeover"]
-    PersonnelFlag["features.albumPersonnel"]
-    
-    PodcastsFlag --> PodcastUI["podcasts.html"]
-    PodcastsFlag --> PodcastAPI["/podcasts/* API routes"]
-    PodcastsFlag --> PodcastRoot["paths.podcastRoot validation"]
-    PodcastsFlag --> NightlyCron["Nightly retention cleanup"]
-    
-    RadioFlag --> RadioUI["radio.html"]
-    RadioFlag --> RadioArtwork["Radio artwork resolution"]
-    RadioFlag --> HoldbackSystem["Metadata holdback system"]
-    
-    RatingsFlag --> RatingUI["5-star rating controls"]
-    RatingsFlag --> StickerAPI["/rating/* API routes"]
-    RatingsFlag --> StickerDB["MPD sticker DB operations"]
-    
-    MpdscribbleFlag --> ScrobbleControls["Hero scrobble controls"]
-    MpdscribbleFlag --> ServiceAPI["/config/services/mpdscribble/*"]
-    
-    DisplayFlag --> PeppyPush["Peppy push-to-moOde"]
-    DisplayFlag --> PlayerPush["Player push-to-moOde"]
-    DisplayFlag --> XinitrcMod[".xinitrc modification"]
-    
-    PersonnelFlag --> PersonnelBlock["Now playing personnel display"]
-```
-
-**Sources:** [config.html:1020-1027]()
+**Sources:** [config.html1020-1027](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1020-L1027)
 
 ---
 
@@ -285,24 +132,8 @@ graph TB
 
 ### Alexa Skill Configuration
 
-```json
-{
-  "alexa": {
-    "enabled": true,
-    "publicDomain": "moode.example.com",
-    "artistAliases": {
-      "alexa heard": "corrected artist name"
-    },
-    "albumAliases": {},
-    "playlistAliases": {},
-    "unresolvedArtists": [],
-    "heardArtists": []
-  }
-}
-```
-
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `enabled` | boolean | Enable Alexa voice control endpoints |
 | `publicDomain` | string | Public domain for Alexa skill callbacks (must be HTTPS) |
 | `artistAliases` | object | Map of misheard artist names to correct names |
@@ -313,43 +144,20 @@ graph TB
 
 Alexa corrections use case-insensitive normalization (lowercase, whitespace collapsed).
 
-**Sources:** [config.html:1002-1005](), [config.html:1069-1085]()
+**Sources:** [config.html1002-1005](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1002-L1005) [config.html1069-1085](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1069-L1085)
 
 ### Last.fm API (Vibe Builder)
-
-```json
-{
-  "lastfmApiKey": "your-api-key-here"
-}
-```
 
 The Last.fm API key enables the Vibe Builder in Queue Wizard, which generates AI-powered track recommendations. The feature is enabled when the key is present and valid.
 
 **Required system packages** (API host): `python3-mpd`, `python3-requests`, `python3-mutagen`
 
-**Sources:** [config.html:1029-1033]()
+**Sources:** [config.html1029-1033](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1029-L1033)
 
 ### Pushover Notifications
 
-```json
-{
-  "notifications": {
-    "pushover": {
-      "token": "app-token",
-      "userKey": "user-key"
-    },
-    "trackNotify": {
-      "enabled": true,
-      "pollMs": 3000,
-      "dedupeMs": 15000,
-      "alexaMaxAgeMs": 21600000
-    }
-  }
-}
-```
-
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `pushover.token` | string | Pushover application token |
 | `pushover.userKey` | string | Pushover user/group key |
 | `trackNotify.enabled` | boolean | Enable background track notification monitor |
@@ -357,7 +165,7 @@ The Last.fm API key enables the Vibe Builder in Queue Wizard, which generates AI
 | `trackNotify.dedupeMs` | number | Deduplication window (milliseconds) |
 | `trackNotify.alexaMaxAgeMs` | number | Max age for Alexa-triggered tracks (milliseconds) |
 
-**Sources:** [config.html:1012-1018](), [config.html:1087-1092]()
+**Sources:** [config.html1012-1018](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1012-L1018) [config.html1087-1092](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1087-L1092)
 
 ---
 
@@ -367,33 +175,15 @@ The track key is a shared secret used to authenticate administrative API request
 
 ### Track Key Storage Priority
 
-```mermaid
-graph LR
-    Request["API Request"]
-    
-    Request --> CheckHeader["Check x-track-key header"]
-    
-    CheckHeader --> Header1["1. config.json trackKey"]
-    CheckHeader --> Header2["2. localStorage secret.trackKey"]
-    CheckHeader --> Header3["3. ENV override"]
-    
-    Header1 --> Validate["Validate against<br/>server config"]
-    Header2 --> Validate
-    Header3 --> Validate
-    
-    Validate -->|Match| Allow["Allow operation"]
-    Validate -->|Mismatch| Deny["403 Forbidden"]
-```
-
 | Source | Priority | Storage Location |
-|--------|----------|------------------|
+| --- | --- | --- |
 | Configuration field | 1 | `config.json` → `trackKey` |
 | LocalStorage cache | 2 | Browser `localStorage.nowplaying.secret.trackKey` |
 | Environment override | 3 | Server environment variable |
 
 The configuration UI caches the track key in browser `localStorage` to avoid re-entering it on each page load.
 
-**Sources:** [config.html:912-920](), [config.html:953](), [config.html:1061-1063]()
+**Sources:** [config.html912-920](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L912-L920) [config.html953](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L953-L953) [config.html1061-1063](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1061-L1063)
 
 ---
 
@@ -405,29 +195,9 @@ Retrieves the current configuration without authentication.
 
 **Response Structure:**
 
-```json
-{
-  "ok": true,
-  "config": {
-    "ports": { "api": 3101, "ui": 8101 },
-    "mpd": { "host": "10.0.0.254", "port": 6600 },
-    "features": { ... },
-    "alexa": { ... }
-  },
-  "fullConfig": {
-    // Complete configuration including secrets
-    "trackKey": "...",
-    "lastfmApiKey": "...",
-    "paths": { ... },
-    "nodes": [ ... ]
-  },
-  "configPath": "/path/to/now-playing.config.json"
-}
-```
-
 The `config` object contains a **sanitized subset** of commonly-accessed settings. The `fullConfig` object contains the **complete configuration** including sensitive data like API keys.
 
-**Sources:** [config.html:958-961]()
+**Sources:** [config.html958-961](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L958-L961)
 
 ### Endpoint: `POST /config/runtime`
 
@@ -442,63 +212,15 @@ x-track-key: your-track-key-here
 
 **Request Body:**
 
-```json
-{
-  "config": {
-    "alexa": {
-      "enabled": true,
-      "publicDomain": "moode.example.com"
-    },
-    "features": {
-      "podcasts": true
-    }
-  }
-}
-```
-
 The `config` object is **deep-merged** into the existing configuration. Only specified fields are updated; unspecified fields retain their current values.
 
 **Response:**
 
-```json
-{
-  "ok": true,
-  "message": "Configuration saved",
-  "configPath": "/path/to/now-playing.config.json"
-}
-```
-
-**Sources:** [config.html:1131-1140]()
+**Sources:** [config.html1131-1140](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1131-L1140)
 
 ### Configuration Save Flow
 
-```mermaid
-sequenceDiagram
-    participant UI as config.html
-    participant LocalStorage as Browser localStorage
-    participant API as POST /config/runtime
-    participant ConfigFile as now-playing.config.json
-    participant Cache as In-Memory Config Cache
-    
-    UI->>UI: collectFormData()
-    UI->>LocalStorage: Get trackKey
-    LocalStorage-->>UI: trackKey value
-    
-    UI->>API: POST with x-track-key header
-    
-    API->>API: Validate trackKey
-    API->>API: Deep merge config
-    API->>ConfigFile: Write atomically
-    ConfigFile-->>API: Write complete
-    
-    API->>Cache: Update in-memory cache
-    API-->>UI: { ok: true }
-    
-    UI->>UI: markConfigSaved()
-    UI->>UI: showRestartModal() (optional)
-```
-
-**Sources:** [config.html:1143-1176]()
+**Sources:** [config.html1143-1176](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1143-L1176)
 
 ---
 
@@ -515,7 +237,7 @@ sequenceDiagram
 ### Default Values
 
 | Field | Default Value | Fallback Behavior |
-|-------|---------------|-------------------|
+| --- | --- | --- |
 | `ports.api` | `3101` | Required, no fallback |
 | `ports.ui` | `8101` | Required, no fallback |
 | `mpd.port` | `6600` | Standard MPD port |
@@ -523,36 +245,13 @@ sequenceDiagram
 | `paths.musicLibraryRoot` | `"/var/lib/mpd/music"` | Standard MPD library path |
 | `features.*` | `false` (except `moodeDisplayTakeover`, `albumPersonnel`) | Conservative defaults |
 
-**Sources:** [config.html:468-492]()
+**Sources:** [config.html468-492](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L468-L492)
 
 ### Configuration Change Detection
 
 The configuration UI implements dirty state tracking to warn users about unsaved changes:
 
-```mermaid
-graph LR
-    Load["loadCfg()"]
-    Snapshot["markConfigSaved()<br/>Store snapshot"]
-    
-    Load --> Snapshot
-    
-    UserEdit["User edits field"]
-    UserEdit --> RefreshDirty["refreshDirtyState()<br/>Compare to snapshot"]
-    
-    RefreshDirty -->|Changed| SetDirty["_isDirty = true"]
-    RefreshDirty -->|Unchanged| ClearDirty["_isDirty = false"]
-    
-    Navigate["Navigate away"]
-    Navigate --> ConfirmCheck["confirmIfDirty()"]
-    
-    ConfirmCheck -->|_isDirty = true| ShowConfirm["Show 'Unsaved changes' confirm"]
-    ConfirmCheck -->|_isDirty = false| AllowNav["Allow navigation"]
-    
-    Save["saveCfg()"]
-    Save --> NewSnapshot["markConfigSaved()<br/>Update snapshot"]
-```
-
-**Sources:** [config.html:733-763]()
+**Sources:** [config.html733-763](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L733-L763)
 
 ---
 
@@ -560,10 +259,10 @@ graph LR
 
 While not explicitly shown in the provided configuration UI code, the typical pattern for environment variable overrides in Node.js applications would allow:
 
-- `NOW_PLAYING_API_PORT` → overrides `ports.api`
-- `NOW_PLAYING_UI_PORT` → overrides `ports.ui`
-- `NOW_PLAYING_MPD_HOST` → overrides `mpd.host`
-- `NOW_PLAYING_TRACK_KEY` → overrides `trackKey`
+* `NOW_PLAYING_API_PORT` → overrides `ports.api`
+* `NOW_PLAYING_UI_PORT` → overrides `ports.ui`
+* `NOW_PLAYING_MPD_HOST` → overrides `mpd.host`
+* `NOW_PLAYING_TRACK_KEY` → overrides `trackKey`
 
 Environment variables take precedence over config file values but are lower priority than runtime API updates.
 
@@ -574,7 +273,7 @@ Environment variables take precedence over config file values but are lower prio
 Sensitive configuration values are cached in browser `localStorage` with a `nowplaying.secret.*` prefix:
 
 | LocalStorage Key | Configuration Field |
-|------------------|---------------------|
+| --- | --- |
 | `nowplaying.secret.trackKey` | `trackKey` |
 | `nowplaying.secret.lastfmApiKey` | `lastfmApiKey` |
 | `nowplaying.secret.pushoverToken` | `notifications.pushover.token` |
@@ -582,7 +281,7 @@ Sensitive configuration values are cached in browser `localStorage` with a `nowp
 
 This caching prevents users from re-entering credentials on each page load while keeping secrets out of server responses to unauthenticated requests.
 
-**Sources:** [config.html:942-956]()
+**Sources:** [config.html942-956](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L942-L956)
 
 ---
 
@@ -590,33 +289,9 @@ This caching prevents users from re-entering credentials on each page load while
 
 The configuration system implements a **runtime gate** pattern where advanced features are locked until core network/SSH configuration is verified:
 
-```mermaid
-graph TB
-    NetworkCard["Network & Runtime Card<br/>(Always enabled)"]
-    CheckBtn["Check SSH + Paths Button"]
-    
-    NetworkCard --> CheckBtn
-    
-    CheckBtn --> RuntimeCheck["/config/runtime/check API"]
-    
-    RuntimeCheck --> SSHTest["SSH connectivity test"]
-    RuntimeCheck --> PathTest["Path existence validation"]
-    RuntimeCheck --> SudoTest["Sudo permission check"]
-    
-    SSHTest --> Results["checkRuntimeEnv()"]
-    PathTest --> Results
-    SudoTest --> Results
-    
-    Results -->|All pass| UnlockGates["runtimeReady = true<br/>Remove .blocked class"]
-    Results -->|Any fail| LockGates["runtimeReady = false<br/>Add .blocked class"]
-    
-    UnlockGates --> EnabledCards["Feature cards enabled:<br/>Podcasts, Radio, Alexa,<br/>Ratings, Pushover, etc."]
-    LockGates --> BlockedCards["Feature cards blocked:<br/>opacity: 0.45<br/>pointer-events: none"]
-```
-
 Cards marked with `.gateCard` class remain blocked (grayed out, unclickable) until the runtime verification succeeds.
 
-**Sources:** [config.html:885-890](), [config.html:266-401]()
+**Sources:** [config.html885-890](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L885-L890) [config.html266-401](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L266-L401)
 
 ---
 
@@ -624,66 +299,8 @@ Cards marked with `.gateCard` class remain blocked (grayed out, unclickable) unt
 
 ### Complete Configuration Template
 
-```json
-{
-  "ports": {
-    "api": 3101,
-    "ui": 8101
-  },
-  "nodes": [
-    { "ip": "10.0.0.233" }
-  ],
-  "trackKey": "unique-secret-key",
-  "mpd": {
-    "host": "10.0.0.254",
-    "port": 6600
-  },
-  "moode": {
-    "sshHost": "10.0.0.254",
-    "sshUser": "moode",
-    "baseUrl": "http://10.0.0.254"
-  },
-  "paths": {
-    "musicLibraryRoot": "/var/lib/mpd/music",
-    "moodeUsbMount": "/media/SamsungMoode",
-    "piMountBase": "/mnt/SamsungMoode",
-    "podcastRoot": "/var/lib/mpd/music/Podcasts"
-  },
-  "features": {
-    "podcasts": false,
-    "radio": false,
-    "ratings": false,
-    "mpdscribbleControl": false,
-    "moodeDisplayTakeover": true,
-    "albumPersonnel": true
-  },
-  "alexa": {
-    "enabled": false,
-    "publicDomain": "",
-    "artistAliases": {},
-    "albumAliases": {},
-    "playlistAliases": {},
-    "unresolvedArtists": [],
-    "heardArtists": [],
-    "unresolvedAlbums": [],
-    "heardAlbums": [],
-    "unresolvedPlaylists": [],
-    "heardPlaylists": []
-  },
-  "lastfmApiKey": "",
-  "notifications": {
-    "pushover": {
-      "token": "",
-      "userKey": ""
-    },
-    "trackNotify": {
-      "enabled": false,
-      "pollMs": 3000,
-      "dedupeMs": 15000,
-      "alexaMaxAgeMs": 21600000
-    }
-  }
-}
-```
+**Sources:** [config.html1002-1094](https://github.com/teacherguy2020/now-playing/blob/8de63591/config.html#L1002-L1094)
 
-**Sources:** [config.html:1002-1094]()
+---
+
+Source: https://deepwiki.com/teacherguy2020/now-playing/9.1-configuration-management
