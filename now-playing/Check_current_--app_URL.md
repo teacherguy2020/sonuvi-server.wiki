@@ -1,0 +1,1 @@
+grep -E -- '--app=' /home/moode/.xinitrc

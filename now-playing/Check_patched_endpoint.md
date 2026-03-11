@@ -1,0 +1,1 @@
+grep -n "now-playing" /var/www/daemon/watchdog.sh

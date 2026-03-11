@@ -1,0 +1,1 @@
+curl "http://10.0.0.100:3101/my-endpoint?param=value&k=YOUR_TRACK_KEY"
