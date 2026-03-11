@@ -1,5 +1,8 @@
 # now-playing Wiki
 
+If you prefer Deepwiki formatting, see: https://deepwiki.com/teacherguy2020/now-playing/
+
+
 Last indexed: 11 March 2026 (8de635)
 
 - [[Overview|Overview]]
