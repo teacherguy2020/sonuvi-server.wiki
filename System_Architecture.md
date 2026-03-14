@@ -54,8 +54,8 @@ The now-playing system runs on a **separate Raspberry Pi** from the moOde audio 
 
 **Network Assumptions**:
 
-* Now-playing host typically at `10.0.0.233` (configurable via `LOCAL_ADDRESS`)
-* moOde host typically at `10.0.0.254` or `moode.local` (configurable via `MOODE_SSH_HOST`, `MPD_HOST`)
+* Now-playing host typically at `nowplaying.local` (configurable via `LOCAL_ADDRESS`)
+* moOde host typically at `moode.local` (configurable via `MOODE_SSH_HOST`, `MPD_HOST`)
 * SSH key-based authentication required for remote commands
 
 **Sources**: [src/config.mjs6-50](https://github.com/teacherguy2020/now-playing/blob/8de63591/src/config.mjs#L6-L50) [src/routes/config.runtime-admin.routes.mjs130-148](https://github.com/teacherguy2020/now-playing/blob/8de63591/src/routes/config.runtime-admin.routes.mjs#L130-L148)
