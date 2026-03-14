@@ -197,7 +197,7 @@ The now-playing system integrates with multiple external APIs to enrich function
 **Integration Patterns**:
 
 1. **Caching First**: All external API calls cache responses to minimize network hits
-   * iTunes search: 24-hour cache (`ITUNES_TTL_HIT_MS`)
+   * iTunes search: 12-hour hit cache (`ITUNES_TTL_HIT_MS`) and 10-minute miss cache (`ITUNES_TTL_MISS_MS`)
    * YouTube stream URLs: 45-minute cache
    * Animated art: Persistent H264 file cache
 2. **Timeout Protection**: All fetch calls use `AbortController` with 5-15 second timeouts
