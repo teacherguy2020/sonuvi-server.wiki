@@ -1,55 +1,32 @@
-# now-playing Wiki
+# Now Playing documentation
 
-If you prefer Deepwiki formatting, see: https://deepwiki.com/teacherguy2020/now-playing/
+This Wiki is a published view of the canonical Markdown in
+[`docs/wiki-source/`](https://github.com/teacherguy2020/now-playing/tree/main/docs/wiki-source).
+Edit the repository source and publish it with
+`scripts/publish_github_wiki.py`; do not maintain feature pages directly in
+the Wiki.
 
+## Start here
 
-Last indexed: 11 March 2026 (8de635)
+- [Getting Started](getting-started)
+- [Using Now Playing](using-now-playing)
+- [Displays](displays)
+- [Integrations](integrations)
+- [Configuration and Administration](configuration-and-administration)
+- [Developer Reference](developer-reference)
+- [Troubleshooting and Technical Notes](troubleshooting-and-technical-notes)
 
-- [[Overview|Overview]]
-  - [[System Architecture|System_Architecture]]
-  - [[Installation & Setup|Installation__Setup]]
-  - [[Configuration Basics|Configuration_Basics]]
-- [[User Interfaces|User_Interfaces]]
-  - [[Main Dashboard (app.html)|Main_Dashboard_(app.html)]]
-  - [[Display Pages|Display_Pages]]
-  - [[Peppy Bridge Display|Peppy_Bridge_Display]]
-  - [[Mobile Controller|Mobile_Controller]]
-  - [[Kiosk Mode|Kiosk_Mode]]
-- [[Queue Management|Queue_Management]]
-  - [[Queue Wizard Interface|Queue_Wizard_Interface]]
-  - [[Filter Builder|Filter_Builder]]
-  - [[Vibe Builder|Vibe_Builder]]
-  - [[Playlist Management|Playlist_Management]]
-- [[Media Library|Media_Library]]
-  - [[Library Health System|Library_Health_System]]
-  - [[Static Album Art|Static_Album_Art]]
-  - [[Animated Art System|Animated_Art_System]]
-  - [[Podcast Management|Podcast_Management]]
-  - [[Radio Stations|Radio_Stations]]
-- [[Playback Control|Playback_Control]]
-  - [[Now Playing Display|Now_Playing_Display]]
-  - [[Transport Controls|Transport_Controls]]
-  - [[Ratings & Favorites|Ratings__Favorites]]
-- [[Voice & External Integrations|Voice___External_Integrations]]
-  - [[Alexa Voice Control|Alexa_Voice_Control]]
-  - [[YouTube Integration|YouTube_Integration]]
-  - [[moOde Display Control|moOde_Display_Control]]
-- [[Theme & Customization|Theme___Customization]]
-  - [[Theme System|Theme_System]]
-  - [[Peppy Customization|Peppy_Customization]]
-  - [[Responsive Design|Responsive_Design]]
-- [[Backend API|Backend_API]]
-  - [[API Architecture|API_Architecture]]
-  - [[MPD Integration|MPD_Integration]]
-  - [[Art Caching System|Art_Caching_System]]
-  - [[Podcast Backend|Podcast_Backend]]
-  - [[API Endpoints Reference|API_Endpoints_Reference]]
-- [[Administration|Administration]]
-  - [[Configuration Management|Configuration_Management]]
-  - [[Service Control|Service_Control]]
-  - [[Diagnostics Interface|Diagnostics_Interface]]
-  - [[Runtime Verification|Runtime_Verification]]
-- [[Development|Development]]
-  - [[Development Workflow|Development_Workflow]]
-  - [[Adding Custom Endpoints|Adding_Custom_Endpoints]]
-  - [[UI Extension Patterns|UI_Extension_Patterns]]
+## Feature pages
+
+- [Listen on Device](listen-on-device)
+- [Radio Interface](radio-interface)
+- [Podcasts Interface](podcasts-interface)
+- [Mabel Integration](mabel-integration)
+- [Jukebox Priority Model](jukebox-priority-model)
+
+The source comparison and legacy-page disposition are recorded in
+[Documentation Sources Audit](documentation-sources-audit).
+
+Installation-specific host maps remain repository-only and are intentionally
+not published to this Wiki; public copies of operational examples redact
+installation-specific host addresses and paths.
